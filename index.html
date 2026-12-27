@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRENDORA | Online Store</title>
+<meta name="claude:search" content="A dropshipping online store template. Shoppers browse products by category, and order with cash on delivery. Green and yellow mobile-first shop design with sample products.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3fa;--card:#fff;--ink:#171a35;--mute:#6b7090;--brand:#3d35e0;--line:#e3e5f1;--shade:#20255a1a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f1e;--card:#181b31;--ink:#f0f1ff;--mute:#a3a7c6;--brand:#8c86ff;--line:#2b2f4d;--shade:#0006}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;padding-bottom:90px}
+header,main{max-width:900px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#2a1fb8,#5b3df5);color:#fff;border-radius:0 0 28px 28px;padding:22px 20px 24px}
+.logo{font-weight:800;font-size:1.5rem}.logo b{color:#ffd23f}
+h1{font-size:1.5rem;line-height:1.3;margin:14px 0 2px}header p{opacity:.85}h2{font-size:1.1rem;margin:18px 0 10px}
+button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:transform .15s}
+button:active{transform:scale(.96)}
+input,textarea{width:100%;margin-top:10px}
+#q{border:0;margin-top:16px;box-shadow:0 8px 20px #0003}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+nav button{white-space:nowrap;border-radius:99px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:8px;margin:6px 0 12px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+article{background:var(--card);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px var(--shade)}
+.pic{position:relative;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:4rem;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 30% 25%,#fff,#ffe29a)}
+article:nth-child(3n+2) .pic{background:radial-gradient(circle at 30% 25%,#fff,#b9ccff)}
+article:nth-child(3n) .pic{background:radial-gradient(circle at 30% 25%,#fff,#ffc2d6)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:8px;left:8px;background:#b3261e;color:#fff;font-size:.7rem;font-weight:600;padding:2px 9px;border-radius:99px}
+.name{font-weight:600;cursor:pointer}strong{font-size:1.15rem}del{color:var(--mute);font-size:.8rem}
+.go{background:#ffd23f;color:#1b1640;border:0;margin-top:auto}
+.main-item{max-width:460px;margin:12px auto}.main-item .pic{font-size:9rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:12px;margin-bottom:8px}
+#msg{text-align:center;padding:10px;font-weight:600}
+#dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px #0004;padding:6px}
+#dock button{flex:1;flex-direction:column;gap:2px;border:0;font-size:.72rem;padding:8px;color:var(--brand)}
+[hidden]{display:none!important}
+.bad{border:2px solid #b3261e!important}
+.err{color:#b3261e;font-size:.85rem;font-weight:600}
+#back{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:20;margin-bottom:8px;box-shadow:0 6px 18px #0004}
+.off{z-index:1}
+/* navy + white + gold */
+:root{--bg:#fff;--card:#fff;--ink:#0b1f4b;--mute:#666;--brand:#d4af37;--line:#e8e8e8;--shade:#0000001a}
+@media(prefers-color-scheme:dark){:root{--bg:#07112b;--card:#0f1d42;--ink:#fff;--mute:#aaa;--line:#26365f;--shade:#0008}}
+header{background:#0b1f4b;color:#fff;border-bottom:6px solid #d4af37;border-radius:0 0 32px 32px}
+.logo b{color:#d4af37}
+h1{font-size:2.4rem;line-height:1.05;font-weight:800;text-transform:uppercase;letter-spacing:-1px}
+h1::first-line{color:#d4af37}
+header p{color:#ddd;opacity:1}
+#q{border-radius:99px;background:#fff;color:#0b1f4b}
+nav button{border:2px solid var(--ink)}
+nav button[aria-pressed=true]{background:#d4af37;border-color:#d4af37;color:#0b1f4b}
+article{border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 #d4af37}
+#grid{gap:18px 16px}
+.pic,article:nth-child(n) .pic{background:#d4af37}
+article:nth-child(even) .pic{background:#0b1f4b}
+.off{background:#fff;color:#0b1f4b}
+strong{font-weight:800}
+.go{background:#d4af37;color:#0b1f4b}
+#dock{background:#0b1f4b;border:0}
+#dock button{background:transparent;color:#fff}
+#dock button:first-child{color:#d4af37}
+.bad,.err{border-color:#d4af37!important;color:#d4af37}
+.heart{position:absolute;top:8px;right:8px;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;color:#0b1f4b;z-index:2}
+.heart span{display:none}
+.heart[aria-pressed=true] svg{fill:#d4af37;stroke:#d4af37}
+.view{position:absolute;right:8px;bottom:8px;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;color:#0b1f4b;z-index:2}
+.view span{display:none}
+#info{margin-top:28px;border-top:1px solid var(--line);font-size:.9rem}
+#info p{margin-bottom:6px}
+#info a{color:var(--brand);font-weight:600}
+nav button[aria-pressed=true],.go{color:#0b1f4b}
+article{border:1px solid #d4af37;box-shadow:0 8px 22px var(--shade)}
+.pic,article:nth-child(n) .pic{background:#0b1f4b;border:1px solid #d4af37}
+#info a,#dock button:first-child{color:#d4af37}
+.bad{border-color:#b3261e!important}.err{color:#b3261e}
+@media(prefers-color-scheme:dark){nav button{border-color:#d4af37}.err{color:#ff8a80}}
+header{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 0,#d4af3766,transparent 45%),linear-gradient(150deg,#0b1f4b,#132f6e)}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.perks span{border:1px solid #d4af37;color:#f5dc8a;border-radius:99px;padding:4px 12px;font-size:.75rem}
+.go{background:linear-gradient(110deg,#b8901f,#f7e08c 50%,#d4af37);color:#0b1f4b}
+article{animation:up .5s ease both;transition:transform .2s,box-shadow .2s}
+article:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0b1f4b33}
+article:nth-child(2){animation-delay:.07s}article:nth-child(3){animation-delay:.14s}article:nth-child(4){animation-delay:.21s}
+.pic,article:nth-child(n) .pic{background:radial-gradient(circle,#24468f,#0b1f4b 75%)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">TREND<b>ORA</b></div><h1>Big style. Small price.</h1><p>Order online and pay cash on delivery.</p>
+<input id="q" type="search" placeholder="Search products" aria-label="Search products"><div class="perks"><span>Cash on delivery</span><span>Easy ordering</span><span>New finds</span></div></header>
+<main><button type="button" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+
+<div id="one"></div>
+<div id="listTools"><nav id="cats"></nav><div class="tools"><select id="sort" aria-label="Sort"><option value="">Sort: Popular</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div></div>
+<div id="grid"></div>
+<form id="f" hidden novalidate><h2>Delivery details</h2><div id="summary"></div>
+<input name="name" placeholder="Your name" aria-label="Your name" required>
+<input name="phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit phone number" aria-label="Phone number" required>
+<textarea name="address" rows="3" placeholder="Address" aria-label="Address" required></textarea>
+<input name="pin" inputmode="numeric" maxlength="6" placeholder="PIN code" aria-label="PIN code">
+<button type="button" id="loc" style="width:100%;margin-top:10px">Add my location</button>
+<input type="hidden" name="note">
+<button class="go" style="width:100%;margin-top:12px">Place order (cash on delivery)</button></form>
+<div id="msg" role="status"></div>
+<section id="info">
+<h2>Delivery and returns</h2>
+<p><b>Payment:</b> cash on delivery.</p>
+<p><b>Delivery:</b> the time depends on your PIN code.</p>
+<p><b>Returns:</b> contact us as soon as you receive the parcel. Return rules depend on the product.</p>
+<p id="contact"></p>
+</section>
+</main>
+<div id="dock"><button id="home"></button><button id="wishBtn"></button><button id="cartBtn"></button></div>
+<script>
+// ===== EDIT HERE =====
+const INSTAGRAM = ""; // your Instagram ID, without @
+const WHATSAPP = "91XXXXXXXXXX"; // your WhatsApp number with 91, digits only
+const PRODUCTS_CSV = ""; // paste your published Google Sheet CSV link
+const PRODUCTS = [
+ // name, category, YOUR price, old price, emoji, image link, Meesho link, sizes ("S,M,L" or ""), description
+ ["Wireless earbuds","Gadgets",799,1299,"🎧","","","","Add your product details here."],
+ ["Smart watch","Gadgets",1199,1999,"⌚","","","","Add your product details here."],
+ ["Cotton T-shirt","Fashion",349,599,"👕","","","S,M,L,XL","Add your product details here."],
+ ["Vegetable chopper","Kitchen",349,599,"🔪","","","","Add your product details here."],
+ ["LED night lamp","Home",299,499,"💡","","","","Add your product details here."],
+ ["Sling bag","Fashion",499,799,"👜","","","","Add your product details here."]
+];
+// =====================
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,cls)=>{const b=el("button",text,cls);b.type="button";b.onclick=fn;return b};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return []}};
+const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("wish",JSON.stringify(wish))}catch{}};
+let cart=load("cart"), wish=load("wish"), cat="All", buy=null;
+const go=h=>location.hash=h;
+const P={eye:"M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",home:"M3 11l9-8 9 8M5 10v10h14V10",heart:"M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 20 12 20z",cart:"M3 4h2l2.500 12h11L21 8H6M9 20h.010M17 20h.010",bolt:"M13 2L4 14h7l-1 8 9-12h-7z",share:"M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"};
+const ico=(b,k,text)=>{b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;b.append(el("span",text));return b};
+function card(i,full){
+ const [n,c,pr,old,em,img,link,sizes,desc]=PRODUCTS[i];
+ const a=el("article","",full?"main-item":""),pic=el("div",img?"":em,"pic"),price=el("div"),name=el("div",n,"name");
+ if(img){const m=el("img");m.src=img;m.alt=n;pic.append(m)}
+ if(old>pr)pic.append(el("span",Math.round((1-pr/old)*100)+"% OFF","off"));
+ pic.onclick=name.onclick=()=>go("p"+i);
+ price.append(el("strong","₹"+pr+" "),el("del","₹"+old));
+ const heart=btn("",e=>{e.stopPropagation();wish=wish.includes(i)?wish.filter(x=>x!==i):[...wish,i];save();render()});
+ ico(heart,"heart",wish.includes(i)?"Saved":"Wishlist");
+ heart.classList.add("heart");heart.setAttribute("aria-label","Wishlist");heart.setAttribute("aria-pressed",wish.includes(i));pic.append(heart);
+ a.append(pic,name,price);
+ if(!full){return a}
+ const size=el("select"),qty=el("select");
+ size.setAttribute("aria-label","Size");qty.setAttribute("aria-label","Quantity");
+ if(sizes){size.add(new Option("Select size",""));sizes.split(",").forEach(x=>size.add(new Option("Size "+x,x)))}
+ for(let q=1;q<=5;q++)qty.add(new Option("Quantity "+q,q));
+ const pick=()=>{if(sizes&&!size.value){flag(size,"Please select a size");return}return {i,size:size.value,qty:+qty.value}};
+ a.append(el("p",desc));if(sizes)a.append(size);
+ a.append(qty,ico(btn("",()=>{const x=pick();if(!x)return;cart.push(x);save();render();$("msg").textContent="Added to cart."}),"cart","Add to cart"),
+  ico(btn("",()=>{const x=pick();if(x){buy=[x];go("order")}},"go"),"bolt","Buy now"),
+  ico(btn("",()=>{navigator.share?navigator.share({title:n,url:location.href}).catch(()=>{}):navigator.clipboard.writeText(location.href).then(()=>$("msg").textContent="Link copied.")}),"share","Share"));
+ return a}
+function flag(f,text){
+ unflag(f);f.classList.add("bad");f.setAttribute("aria-invalid","true");
+ f.after(el("div",text,"err"));f.scrollIntoView({block:"center"});f.focus()}
+function unflag(f){f.classList.remove("bad");f.removeAttribute("aria-invalid");if(f.nextElementSibling?.className==="err")f.nextElementSibling.remove()}
+document.addEventListener("input",e=>unflag(e.target));
+function checkForm(){
+ const rules=[["pin",v=>/^[0-9]{6}$/.test(v),"Enter a 6-digit PIN code"],["name",v=>v,"Please enter your name"],["phone",v=>/^[0-9]{10}$/.test(v),"Enter a 10-digit phone number"],["address",v=>v,"Please enter your address"]];
+ let first;
+ for(const [n,ok,text] of rules){const f=$("f").elements[n];unflag(f);if(!ok(f.value.trim())){flag(f,text);first=first||f}}
+ if(first){first.scrollIntoView({block:"center"});first.focus()}
+ return !first}
+const lines=list=>list.map(x=>`${PRODUCTS[x.i][0]}${x.size?" ("+x.size+")":""} x ${x.qty}`);
+const total=list=>list.reduce((t,x)=>t+PRODUCTS[x.i][2]*x.qty,0);
+function render(){
+ const h=location.hash.slice(1);$("back").hidden=!h;
+ document.querySelector("header").hidden=!!h;$("info").hidden=h==="order";
+ const i=+h.slice(1),isP=h[0]==="p"&&PRODUCTS[i],isCart=h==="cart",isOrder=h==="order"&&buy,isWish=h==="wish";
+ $("msg").textContent="";
+ ico($("home"),"home","Home");ico($("cartBtn"),"cart",`Cart (${cart.length})`);ico($("wishBtn"),"heart",`Wishlist (${wish.length})`);
+ $("q").hidden=$("listTools").hidden=!!(isP||isCart||isOrder||isWish);
+ $("f").hidden=!isOrder;$("grid").hidden=isCart||isOrder;$("one").replaceChildren();
+ $("cats").replaceChildren(...["All",...new Set(PRODUCTS.map(p=>p[1]))].map(c=>{const b=btn(c,()=>{cat=c;render()});b.setAttribute("aria-pressed",c===cat);return b}));
+ let ids=PRODUCTS.map((p,k)=>k);
+ if(isP){$("one").append(card(i,true),el("h2","More products"));ids=ids.filter(k=>k!==i)}
+ else if(isWish){$("one").append(el("h2",wish.length?"Your wishlist":"Your wishlist is empty"));ids=ids.filter(k=>wish.includes(k))}
+ else{ids=ids.filter(k=>(cat==="All"||PRODUCTS[k][1]===cat)&&PRODUCTS[k][0].toLowerCase().includes($("q").value.trim().toLowerCase()));
+  const d=+$("sort").value;if(d)ids.sort((a,b)=>d*(PRODUCTS[a][2]-PRODUCTS[b][2]))}
+ if(isCart){$("one").append(el("h2",cart.length?"Your cart":"Your cart is empty"));
+  cart.forEach((x,k)=>{const r=el("div","","row");r.append(el("span",lines([x])[0]+" · ₹"+total([x])),btn("Remove",()=>{cart.splice(k,1);save();render()}));$("one").append(r)});
+  if(cart.length)$("one").append(el("h2","Total: ₹"+total(cart)),btn("Checkout",()=>{buy=[...cart];go("order")},"go"))}
+ if(isOrder)$("summary").replaceChildren(...lines(buy).map(t=>el("p",t)),el("h2","Total: ₹"+total(buy)));
+ $("grid").replaceChildren(...ids.map(k=>card(k)));
+}
+let moved=0;
+$("back").onclick=()=>moved?history.back():go("");
+$("home").onclick=()=>{cat="All";$("q").value="";location.hash?go(""):render()};
+$("cartBtn").onclick=()=>go("cart");$("wishBtn").onclick=()=>go("wish");
+if(INSTAGRAM){const a=el("a","Message us on Instagram: @"+INSTAGRAM);a.href="https://instagram.com/"+INSTAGRAM;a.target="_blank";a.rel="noopener";$("contact").append(a)}
+$("q").oninput=$("sort").onchange=render;
+$("loc").onclick=()=>{
+ const b=$("loc"),note=$("f").elements.note,fail=()=>b.textContent="Location not available. Tap to try again";
+ if(!navigator.geolocation)return fail();
+ b.textContent="Finding your location…";
+ navigator.geolocation.getCurrentPosition(p=>{note.value=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;b.textContent="Location added ✓"},fail,{enableHighAccuracy:true,timeout:15000})};
+$("f").onsubmit=e=>{
+ e.preventDefault();
+ if(!checkForm())return;
+ if(!/^\d+$/.test(WHATSAPP))return $("msg").textContent="Store owner: add your WhatsApp number in the code.";
+ const d=new FormData(e.target);
+ const text=["New order (cash on delivery)",...lines(buy),"Total: ₹"+total(buy),"",d.get("name"),d.get("phone"),d.get("address")+" - "+d.get("pin"),d.get("note")].join("\n");
+ location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+ $("msg").textContent="Press Send in WhatsApp to complete your order."};
+onhashchange=()=>{moved=1;render();scrollTo(0,0)};
+function parseCSV(t){
+ const rows=[[""]];let q=false;
+ for(let i=0;i<t.length;i++){const c=t[i],r=rows[rows.length-1];
+  if(q){if(c!=='"')r[r.length-1]+=c;else if(t[i+1]==='"'){r[r.length-1]+='"';i++}else q=false}
+  else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")rows.push([""]);else if(c!=="\r")r[r.length-1]+=c}
+ return rows}
+async function start(){
+ let failed=false;
+ if(PRODUCTS_CSV)try{
+  const res=await fetch(PRODUCTS_CSV,{cache:"no-store"});if(!res.ok)throw 0;
+  const num=v=>+String(v).replace(/[^0-9.]/g,"");
+  const list=parseCSV(await res.text()).slice(1).map(r=>Array.from({length:8},(_,k)=>(r[k]||"").trim())).filter(r=>r[0]&&num(r[2]))
+   .map(([n,c,pr,old,em,img,sizes,desc])=>[n,c||"Other",num(pr),num(old)||num(pr),em||"🛍️",img,"",sizes,desc]);
+  PRODUCTS.splice(0,PRODUCTS.length,...list);
+ }catch{failed=true;PRODUCTS.length=0}
+ cart=cart.filter(x=>PRODUCTS[x.i]);wish=wish.filter(i=>PRODUCTS[i]);
+ render();if(failed)$("msg").textContent="Could not load products. Please refresh the page."}
+start();
+</script>
+</body>
+</html>
