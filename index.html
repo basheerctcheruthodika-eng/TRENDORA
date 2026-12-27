@@ -93,7 +93,7 @@ article:nth-child(2){animation-delay:.07s}article:nth-child(3){animation-delay:.
 </style>
 </head>
 <body>
-<header><div class="logo">TREND<b>ORA</b></div><h1>Big style. Small price.</h1><p>Order online and pay cash on delivery.</p>
+<header><div class="logo">TREND<b>ORA</b></div><h1>Big style. Small price.</h1><p>Pay by cash on delivery or GPay.</p>
 <input id="q" type="search" placeholder="Search products" aria-label="Search products"><div class="perks"><span>Cash on delivery</span><span>Easy ordering</span><span>New finds</span></div></header>
 <main><button type="button" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
 
@@ -107,11 +107,13 @@ article:nth-child(2){animation-delay:.07s}article:nth-child(3){animation-delay:.
 <input name="pin" inputmode="numeric" maxlength="6" placeholder="PIN code" aria-label="PIN code">
 <button type="button" id="loc" style="width:100%;margin-top:10px">Add my location</button>
 <input type="hidden" name="note">
-<button class="go" style="width:100%;margin-top:12px">Place order (cash on delivery)</button></form>
+<select name="pay" id="pay" aria-label="Payment method" style="width:100%;margin-top:10px"><option>Cash on delivery</option><option>GPay / UPI</option></select>
+<div id="upi" hidden><p id="upiText" style="margin-top:10px"></p><a id="upiLink" class="go" style="display:block;text-align:center;padding:12px;border-radius:14px;text-decoration:none">Pay with GPay / UPI</a><p>After paying, place the order and send the payment screenshot on WhatsApp.</p></div>
+<button class="go" style="width:100%;margin-top:12px">Place order</button></form>
 <div id="msg" role="status"></div>
 <section id="info">
 <h2>Delivery and returns</h2>
-<p><b>Payment:</b> cash on delivery.</p>
+<p><b>Payment:</b> cash on delivery or GPay / UPI.</p>
 <p><b>Delivery:</b> the time depends on your PIN code.</p>
 <p><b>Returns:</b> contact us as soon as you receive the parcel. Return rules depend on the product.</p>
 <p id="contact"></p>
@@ -121,7 +123,8 @@ article:nth-child(2){animation-delay:.07s}article:nth-child(3){animation-delay:.
 <script>
 // ===== EDIT HERE =====
 const INSTAGRAM = ""; // your Instagram ID, without @
-const WHATSAPP = "9947013477"; // your WhatsApp number with 91, digits only
+const WHATSAPP = "919947013477"; // your WhatsApp number with 91, digits only
+const UPI_ID = ""; // your UPI ID, for example name@okaxis
 const PRODUCTS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQwz34RqqrgwZciI4JqM25rXHYGA8LXhavxq3TYmY24rbBe60BCcOVTxKYYL5-3T3mZrsNOjBoG4JCG/pub?gid=0&single=true&output=csv"; // paste your published Google Sheet CSV link
 const PRODUCTS = [
  // name, category, YOUR price, old price, emoji, image link, Meesho link, sizes ("S,M,L" or ""), description
@@ -202,6 +205,14 @@ $("back").onclick=()=>moved?history.back():go("");
 $("home").onclick=()=>{cat="All";$("q").value="";location.hash?go(""):render()};
 $("cartBtn").onclick=()=>go("cart");$("wishBtn").onclick=()=>go("wish");
 if(INSTAGRAM){const a=el("a","Message us on Instagram: @"+INSTAGRAM);a.href="https://instagram.com/"+INSTAGRAM;a.target="_blank";a.rel="noopener";$("contact").append(a)}
+function showPay(){
+ const on=$("pay").value!=="Cash on delivery";$("upi").hidden=!on;
+ if(!on||!buy)return;
+ $("upiLink").hidden=!UPI_ID;
+ $("upiText").textContent=UPI_ID?"Pay ₹"+total(buy)+" to UPI ID: "+UPI_ID:"GPay is not set up yet. Choose cash on delivery.";
+ $("upiLink").href=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=TRENDORA&am=${total(buy)}&cu=INR`}
+$("pay").onchange=showPay;
+addEventListener("hashchange",showPay);
 $("q").oninput=$("sort").onchange=render;
 $("loc").onclick=()=>{
  const b=$("loc"),note=$("f").elements.note,fail=()=>b.textContent="Location not available. Tap to try again";
@@ -213,7 +224,7 @@ $("f").onsubmit=e=>{
  if(!checkForm())return;
  if(!/^\d+$/.test(WHATSAPP))return $("msg").textContent="Store owner: add your WhatsApp number in the code.";
  const d=new FormData(e.target);
- const text=["New order (cash on delivery)",...lines(buy),"Total: ₹"+total(buy),"",d.get("name"),d.get("phone"),d.get("address")+" - "+d.get("pin"),d.get("note")].join("\n");
+ const text=["New order ("+d.get("pay")+")",...lines(buy),"Total: ₹"+total(buy),"",d.get("name"),d.get("phone"),d.get("address")+" - "+d.get("pin"),d.get("note")].join("\n");
  location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
  $("msg").textContent="Press Send in WhatsApp to complete your order."};
 onhashchange=()=>{moved=1;render();scrollTo(0,0)};
